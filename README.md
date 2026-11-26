@@ -1,8 +1,8 @@
 # Cylindrical Resonant Microwave Filter — CST Studio Suite
 
-A 3D electromagnetic modelling and S-parameter simulation study of a cylindrical resonant microwave structure. The CST models and screenshots in this repository show a cylindrical enclosure, lateral cylindrical coupling/port sections, and internal features visible in cutaway views.
+A 3D electromagnetic modelling and S-parameter simulation study of a cylindrical resonant microwave structure. The CST models and screenshots show a cylindrical enclosure, lateral cylindrical coupling/port sections, and internal features visible in cutaway views.
 
-> **Documentation scope:** This page is based on the CST project filenames, the geometry screenshots, and the S-parameter magnitude plots currently available in the repository and supplied for documentation. Where the exact dimensions, solver setup, material assignments, or port definitions are not visible, they are marked as items to confirm in CST rather than guessed.
+> **Documentation scope:** This page is based on the CST project files and simulation screenshots supplied for this project. Where exact dimensions, solver setup, material assignments, or port definitions are not readable in the screenshots, they are marked as items to confirm in CST rather than guessed.
 
 ---
 
@@ -10,21 +10,31 @@ A 3D electromagnetic modelling and S-parameter simulation study of a cylindrical
 
 ### External model
 
-The external view shows the cylindrical resonant body and a lateral cylindrical connection.
+The external CST view shows the cylindrical resonant body and a lateral cylindrical connection.
 
 ![External CST model view](filter%202D%20plane%20view.png)
 
-### Internal cutaway
+### Isometric model view
 
-The cutaway view reveals internal structures near the upper and lower regions of the cylindrical body, together with the lateral connection extending into the resonant volume.
+![Isometric view of the cylindrical resonant structure](assets/model-isometric-view.png)
 
-![Internal cutaway of the CST model](finalfilter2_2d.png)
+### Internal geometry and cutaway views
 
-The additional screenshots supplied for this project include an isometric view and top/cutting-plane views. Together, these help explain the 3D arrangement of the enclosure and the internal coupling features.
+The cutaway views reveal internal structures near the upper and lower regions of the cylindrical body, together with the lateral connection and internal coupling features extending into the resonant volume.
+
+![Internal cutaway of the CST model](assets/model-internal-cutaway.png)
+
+![Top cutaway view of the resonant structure](assets/model-top-cutaway.png)
+
+A further existing view of the internal model is available here:
+
+![Additional internal CST view](finalfilter2_2d.png)
 
 ### Geometry parameters
 
-An annotated cutaway screenshot supplied with the project marks three geometric parameters:
+The annotated CST screenshot identifies three parameters on the internal geometry:
+
+![Annotated CST geometry showing b1, h1 and lin](assets/annotated-geometry-parameters.png)
 
 | Label in annotated screenshot | What is visibly indicated | Numerical value |
 |---|---|---|
@@ -32,7 +42,7 @@ An annotated cutaway screenshot supplied with the project marks three geometric 
 | `h1` | Height of the upper internal feature | To be read from the CST parameter list |
 | `lin` | Length of the internal lateral insertion/probe | To be read from the CST parameter list |
 
-The annotated screenshot does not show numerical values clearly enough to reproduce them. Please use the parameter list in the corresponding CST model as the source of truth before treating this as a dimensioned design.
+The numerical values are not legible in the supplied annotated screenshot. Use the parameter list in the corresponding CST model as the source of truth before treating this as a dimensioned or fabrication-ready design.
 
 ---
 
@@ -46,28 +56,32 @@ Three CST project files are included:
 | `orthogonalfeeding_eign.cst` | Additional model variant; the filename identifies an orthogonal-feeding / eigenmode study |
 | `paper_filter.cst` | Additional filter model variant |
 
-These are native CST project files. Their binary contents are not rendered as readable source code on GitHub. Open each file in CST Studio Suite to inspect the exact geometry, materials, excitation/port definitions, boundary conditions, mesh, and solver configuration.
+These are native CST project files. Open each file in CST Studio Suite to inspect its exact geometry, materials, excitation/port definitions, boundary conditions, mesh, and solver configuration.
 
-**Model-to-plot mapping is not yet explicit in the repository.** The plots below should therefore be treated as separate result sets until the CST project and simulation run that generated each plot are identified.
+**Model-to-plot mapping is not yet explicit in the repository.** The plots below are documented as separate result sets until the CST project and simulation run that generated each plot are confirmed.
 
 ---
 
 ## 3. S-Parameter Results
 
-The supplied CST plots show the magnitude of two S-parameters in dB:
+The CST plots show the magnitude of two S-parameters in dB:
 
 - **S11 (red):** input reflection coefficient. Lower values indicate less reflected power at the input.
 - **S21 (green):** forward transmission coefficient. Values closer to 0 dB indicate greater transmission; deep negative notches indicate strong attenuation at those frequencies.
-
-The screenshots show several resonant features across the swept frequency ranges. They are useful for understanding the simulated response, but the exact passband boundaries and filter specifications should be taken from CST marker values or exported data.
 
 ### Result set A — 1.0 to 4.5 GHz
 
 ![S-parameter magnitude sweep from 1 to 4.5 GHz](firstfinalresults.png)
 
-This sweep shows multiple minima in S11 and S21 rather than one isolated resonance. The green S21 trace has pronounced attenuation features around the lower-to-mid portion of the sweep, while the red S11 trace shows several sharp matching minima at higher frequencies.
+This sweep shows multiple minima in S11 and S21 rather than one isolated resonance. The green S21 trace has pronounced attenuation features across the sweep, while the red S11 trace shows several sharp matching minima. Exact resonance frequencies and bandwidths should be extracted using CST markers or exported data.
 
-### Result set B — wideband sweep, 0 to 8 GHz
+### Result set B — 1.0 to 4.0 GHz
+
+![S-parameter magnitude sweep from 1 to 4 GHz](assets/s-parameters-1-to-4-ghz-final.png)
+
+This additional sweep shows a region of higher S21 transmission around approximately 2.6–3.0 GHz, together with multiple S11 minima in the same general frequency region. A deep S21 rejection feature is visible around approximately 3.65–3.7 GHz. These are approximate visual readings from the plotted curve, not marker-exported specifications.
+
+### Result set C — wideband sweep, 0 to 8 GHz
 
 ![Wideband S-parameter magnitude sweep from 0 to 8 GHz](response%20of%20the%20filter.png)
 
