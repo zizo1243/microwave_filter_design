@@ -1,116 +1,148 @@
-# Cylindrical Resonant Waveguide / Cavity Filter — CST Study
+# Cylindrical Resonant Microwave Filter — CST Studio Suite
 
-A 3D electromagnetic simulation study of a resonant microwave filter structure using **CST Studio Suite**. The repository contains several CST model files, geometry screenshots, and S-parameter sweeps covering multiple frequency ranges.
+A 3D electromagnetic modelling and S-parameter simulation study of a cylindrical resonant microwave structure. The CST models and screenshots in this repository show a cylindrical enclosure, lateral cylindrical coupling/port sections, and internal features visible in cutaway views.
 
-> **Scope note:** This documentation is based on the CST screenshots and files currently included in this repository. The screenshots show a cylindrical resonant enclosure with lateral cylindrical sections/ports and internal features visible in cutaway views. Exact material properties, port definitions, solver settings, boundary conditions, and dimensional values are not stated where they are not readable from the available files.
+> **Documentation scope:** This page is based on the CST project filenames, the geometry screenshots, and the S-parameter magnitude plots currently available in the repository and supplied for documentation. Where the exact dimensions, solver setup, material assignments, or port definitions are not visible, they are marked as items to confirm in CST rather than guessed.
 
 ---
 
-## 1. Model Geometry
+## 1. Geometry and Model Views
 
-### External view
+### External model
 
-The external CST view shows the cylindrical enclosure and lateral cylindrical sections connected to the resonant body.
+The external view shows the cylindrical resonant body and a lateral cylindrical connection.
 
-![CST external model view](filter%202D%20plane%20view.png)
+![External CST model view](filter%202D%20plane%20view.png)
 
 ### Internal cutaway
 
-The cutaway view exposes the internal structure of the enclosure, including the upper and lower internal features and the lateral insertion/connection visible in the model.
+The cutaway view reveals internal structures near the upper and lower regions of the cylindrical body, together with the lateral connection extending into the resonant volume.
 
-![CST internal cutaway view](finalfilter2_2d.png)
+![Internal cutaway of the CST model](finalfilter2_2d.png)
 
-The uploaded annotated geometry image labels three dimensions/parameters as **b1**, **h1**, and **lin**. Their numerical values are not legible in the current screenshot, so they are intentionally not guessed here. Add the exact dimensions from the CST parameter list before using this page as a fabrication specification.
+The additional screenshots supplied for this project include an isometric view and top/cutting-plane views. Together, these help explain the 3D arrangement of the enclosure and the internal coupling features.
 
-| Parameter label in annotated view | Description | Value |
+### Geometry parameters
+
+An annotated cutaway screenshot supplied with the project marks three geometric parameters:
+
+| Label in annotated screenshot | What is visibly indicated | Numerical value |
 |---|---|---|
-| `b1` | Internal geometry dimension marked in the cutaway | To be confirmed from CST |
-| `h1` | Internal geometry height marked in the cutaway | To be confirmed from CST |
-| `lin` | Lateral insertion/length dimension marked in the cutaway | To be confirmed from CST |
+| `b1` | Width/length across the upper internal feature | To be read from the CST parameter list |
+| `h1` | Height of the upper internal feature | To be read from the CST parameter list |
+| `lin` | Length of the internal lateral insertion/probe | To be read from the CST parameter list |
 
-## 2. CST Project Files
+The annotated screenshot does not show numerical values clearly enough to reproduce them. Please use the parameter list in the corresponding CST model as the source of truth before treating this as a dimensioned design.
 
-The repository contains three CST project files:
+---
 
-| File | Notes |
+## 2. CST Model Files
+
+Three CST project files are included:
+
+| File | Repository description |
 |---|---|
-| `Resonant_WaveGuide.cst` | CST model named for the resonant waveguide study |
-| `orthogonalfeeding_eign.cst` | Additional CST model variant; the filename refers to orthogonal feeding / eigenmode work |
+| `Resonant_WaveGuide.cst` | Resonant waveguide model |
+| `orthogonalfeeding_eign.cst` | Additional model variant; the filename identifies an orthogonal-feeding / eigenmode study |
 | `paper_filter.cst` | Additional filter model variant |
 
-The CST files are binary project files and cannot be meaningfully inspected as plain text in this README. Open each file in CST Studio Suite to verify its geometry, solver type, port setup, material assignment, and boundary conditions. The current repository does not explicitly map every exported S-parameter plot to one of these three model files.
+These are native CST project files. Their binary contents are not rendered as readable source code on GitHub. Open each file in CST Studio Suite to inspect the exact geometry, materials, excitation/port definitions, boundary conditions, mesh, and solver configuration.
+
+**Model-to-plot mapping is not yet explicit in the repository.** The plots below should therefore be treated as separate result sets until the CST project and simulation run that generated each plot are identified.
+
+---
 
 ## 3. S-Parameter Results
 
-The supplied plots use the following traces:
+The supplied CST plots show the magnitude of two S-parameters in dB:
 
-- **S11 (red):** input reflection coefficient magnitude in dB.
-- **S21 (green):** forward transmission coefficient magnitude in dB.
+- **S11 (red):** input reflection coefficient. Lower values indicate less reflected power at the input.
+- **S21 (green):** forward transmission coefficient. Values closer to 0 dB indicate greater transmission; deep negative notches indicate strong attenuation at those frequencies.
 
-These plots help identify resonant behaviour, matching conditions, transmission regions, and rejection features. The repository contains three sweeps with different frequency spans; they are documented separately below because the screenshots do not identify the exact CST model/parameter set that generated each one.
+The screenshots show several resonant features across the swept frequency ranges. They are useful for understanding the simulated response, but the exact passband boundaries and filter specifications should be taken from CST marker values or exported data.
 
-### Sweep A — 1.0 to 4.5 GHz
+### Result set A — 1.0 to 4.5 GHz
 
-![S-parameter sweep from 1 to 4.5 GHz](firstfinalresults.png)
+![S-parameter magnitude sweep from 1 to 4.5 GHz](firstfinalresults.png)
 
-This sweep shows multiple sharp S11 minima and corresponding S21 features across the plotted range. The response is multi-resonant rather than a single isolated resonance in this displayed span. Exact resonance frequencies, bandwidths, and insertion-loss values should be extracted from CST markers or exported data rather than estimated from the screenshot.
+This sweep shows multiple minima in S11 and S21 rather than one isolated resonance. The green S21 trace has pronounced attenuation features around the lower-to-mid portion of the sweep, while the red S11 trace shows several sharp matching minima at higher frequencies.
 
-### Sweep B — 1.0 to 4.0 GHz
+### Result set B — wideband sweep, 0 to 8 GHz
 
-![S-parameter sweep from 1 to 4 GHz](final_results2.png)
+![Wideband S-parameter magnitude sweep from 0 to 8 GHz](response%20of%20the%20filter.png)
 
-In this plotted result, S21 rises toward a high-transmission region around approximately **2.6–2.9 GHz** and exhibits a deep transmission-rejection feature around approximately **3.65–3.7 GHz**. The S11 trace also shows two pronounced minima around the high-transmission region. These frequency values are approximate visual readings from the graph, not marker-exported specifications.
+The wideband result shows additional resonant behaviour over a broader frequency span. Several narrow S11 and S21 features appear above 3 GHz, indicating that the structure's response is frequency-dependent over multiple regions.
 
-### Wideband sweep — 0 to 8 GHz
+### How to interpret these plots correctly
 
-![Wideband S-parameter response from 0 to 8 GHz](response%20of%20the%20filter.png)
+The supplied images are magnitude plots only. They do not, by themselves, provide enough information to state a verified centre frequency, 3 dB bandwidth, insertion loss, return-loss bandwidth, or stopband attenuation. In particular:
 
-The wideband plot shows additional resonant features outside the narrower sweeps. It is useful as an overview of the structure's response over a wider frequency range, but the exact operating band and all resonant frequencies should be identified from CST marker data.
+- Do not read every deep S11 minimum as a passband; S11 describes input matching, not transmission.
+- Use S21 to identify transmission and attenuation regions.
+- Define the intended passband and reference level before calculating bandwidth.
+- Extract marker values or export the CST data to CSV / Touchstone for precise numerical reporting.
 
-## 4. What Should Be Extracted for a Complete Filter Specification
+---
 
-The plots are useful for visual interpretation, but a recruiter or RF engineer will expect numerical specifications. The following values should be obtained from CST using markers or exported Touchstone data:
+## 4. Performance Data to Add for a Complete Engineering Specification
 
-| Metric | What to record |
-|---|---|
-| Design / centre frequency | Exact target and simulated centre frequency |
-| S11 at centre frequency | Input matching at the intended operating frequency |
-| S21 at centre frequency | Transmission / insertion loss |
-| -3 dB bandwidth | Lower and upper band edges using a stated reference level |
-| Return-loss bandwidth | Frequency range where S11 meets the chosen criterion (for example, below -10 dB) |
-| Stopband attenuation | Minimum S21 in the stopband and its frequency interval |
-| Port impedance | Reference impedance used for the S-parameter simulation |
-| Solver and boundaries | CST solver type, boundary conditions, and port configuration |
+The project will be substantially stronger when the final design is summarized with a small, reproducible performance table.
 
-**Important:** Do not call the approximate visual frequency interval a specified passband until the target band, passband criterion, and CST marker values are confirmed. Likewise, the screenshots alone do not establish the filter's measured performance; they are simulation plots.
+| Parameter | Required information | Source in CST |
+|---|---|---|
+| Intended operating band | Target centre frequency and application | Design specification |
+| Simulated centre frequency | Exact frequency of the intended transmission band | S21 marker |
+| S11 at centre frequency | Input matching at the target frequency | S11 marker |
+| S21 at centre frequency | Transmission / insertion loss | S21 marker |
+| Return-loss bandwidth | Frequency interval meeting the selected S11 limit (for example, -10 dB) | S11 trace / markers |
+| 3 dB bandwidth | Lower and upper edges using a clearly stated reference level | S21 trace / markers |
+| Stopband attenuation | Minimum S21 and frequency interval in the rejection region | S21 trace / markers |
+| Port impedance | Reference impedance used for the S-parameter calculation | Port settings |
+| Simulation setup | Solver type, boundary conditions, mesh and port definitions | CST solver and boundary settings |
+| Geometry | Numerical values for b1, h1, lin and all other design parameters | CST parameter list |
 
-## 5. Tools and Engineering Topics
+Once these values are available, the README can state actual filter performance rather than qualitative observations from screenshots.
+
+---
+
+## 5. Engineering Workflow Represented
+
+Based on the files and screenshots, this repository demonstrates work involving:
+
+1. **3D electromagnetic model construction** of a cylindrical resonant structure in CST Studio Suite.
+2. **Internal geometry and coupling-feature definition**, including cutaway inspection of the resonant volume.
+3. **Model variants**, represented by the multiple CST project files.
+4. **Frequency-domain response evaluation** using S11 and S21 magnitude plots over narrow and wide frequency sweeps.
+5. **Resonance and transmission analysis**, identifying frequency regions that require further marker-based characterization.
+
+---
+
+## 6. Tools and Topics
 
 - CST Studio Suite
-- 3D electromagnetic modelling
+- 3D electromagnetic simulation
 - Resonant microwave structures
-- Waveguide / cavity filter analysis
-- S-parameter interpretation
-- Input matching (S11)
+- Cylindrical cavity / waveguide-type filter modelling
+- S-parameter analysis
+- Input reflection (S11)
 - Forward transmission (S21)
-- Resonance and stopband behaviour
+- Resonance and rejection behaviour
+- Parametric geometry and model comparison
 
-## 6. Repository Contents
+---
 
-- `Resonant_WaveGuide.cst`
-- `orthogonalfeeding_eign.cst`
-- `paper_filter.cst`
-- Geometry screenshots and S-parameter result plots (PNG)
+## 7. Reproducibility and Next Steps
 
-## 7. Suggested Next Validation Steps
+To make the results independently reviewable:
 
-1. Confirm which CST file produced each S-parameter sweep.
-2. Record the exact values of `b1`, `h1`, and `lin` from the CST parameter table.
-3. Export the final S11 and S21 data as a Touchstone `.s2p` file or CSV.
-4. Add marker values for centre frequency, -3 dB bandwidth, return loss, insertion loss, and stopband attenuation.
-5. State whether the final result is from an Eigenmode or frequency-domain / transient driven-port simulation, as appropriate.
+1. Identify which of the three CST files generated each S-parameter plot.
+2. Record the exact numerical values of `b1`, `h1`, and `lin` from CST.
+3. Export the final S11 and S21 traces as CSV or Touchstone `.s2p`.
+4. Add markers at the intended centre frequency, passband edges, and stopband regions.
+5. Record the solver type, port setup, reference impedance, material properties, and boundary conditions.
+6. Clearly label preliminary and final model variants so the evolution of the design is easy to follow.
 
 ---
 
 **Author:** Ziad Ahmed Fergany  
-**Focus:** RF & Microwave Engineering · Resonant Structures · CST Simulation
+**Technical focus:** RF & Microwave Engineering · Resonant Structures · CST Electromagnetic Simulation
